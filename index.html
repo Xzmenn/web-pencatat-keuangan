@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Keuangan</title>
+
+  <!-- Terapkan tema sebelum halaman dilukis supaya tidak ada kilatan tema salah.
+       Kunci ini sama dengan KUNCI.theme di js/storage.js. -->
+  <script>
+    (function () {
+      var tersimpan = null;
+      try { tersimpan = localStorage.getItem('catatan-keuangan:theme'); } catch (err) { /* storage diblokir: pakai preferensi sistem */ }
+      var gelap = tersimpan
+        ? tersimpan === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', gelap);
+    })();
+  </script>
+
+  <!-- Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CDN: Tailwind, Lucide Icons, Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Palet proyek. darkMode 'class' = tema gelap aktif lewat <html class="dark">.
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { primary: '#4F46E5', income: '#10B981', expense: '#EF4444' },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+  <!-- Sidebar: hanya tampil di desktop (md ke atas) -->
+  <aside class="hidden md:flex md:flex-col fixed inset-y-0 left-0 w-60 border-r border-[var(--border)] bg-[var(--surface)]">
+    <div class="flex items-center gap-2 h-16 px-5 border-b border-[var(--border)]">
+      <span class="grid place-items-center w-8 h-8 rounded-lg bg-primary text-white">
+        <i data-lucide="wallet" class="w-4 h-4"></i>
+      </span>
+      <span class="font-semibold tracking-tight">Catatan Keuangan</span>
+    </div>
+
+    <!-- Menu diisi oleh js/app.js dari daftar ROUTES -->
+    <nav id="nav-desktop" class="flex-1 p-3 space-y-1" aria-label="Navigasi utama"></nav>
+
+    <p class="px-5 py-4 text-xs text-[var(--text-muted)]">Data tersimpan di browser ini.</p>
+  </aside>
+
+  <!-- Area konten utama -->
+  <div class="md:pl-60 flex flex-col min-h-screen">
+    <header class="sticky top-0 z-10 h-16 flex items-center justify-between gap-4 px-4 md:px-8 border-b border-[var(--border)] bg-[var(--surface)]">
+      <h1 id="page-title" class="text-lg font-semibold tracking-tight">Dashboard</h1>
+
+      <!-- Ikon dan label diisi js/app.js sesuai tema aktif -->
+      <button id="theme-toggle" type="button" class="btn btn-ghost btn-icon" aria-label="Ganti tema"></button>
+    </header>
+
+    <!-- Konten halaman dirender oleh js/app.js -->
+    <main id="app" class="flex-1 w-full max-w-4xl mx-auto px-4 md:px-8 py-6 pb-28 md:pb-8"></main>
+  </div>
+
+  <!-- Bottom navigation: hanya tampil di mobile -->
+  <nav id="nav-mobile" class="md:hidden fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[var(--border)] bg-[var(--surface)] pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi utama"></nav>
+
+  <!-- Urutan penting: utils dipakai storage, keduanya dipakai app -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
